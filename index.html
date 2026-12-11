@@ -2,99 +2,245 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <title>jul</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>myhobby</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Eater&family=Butcherman&family=Rubik+Wet+Paint&family=Metal+Mania&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #857b79;
+      --surface: #a2bfbb;
+      --ink: #601011;
+      --accent: #991f1a;
+    }
     body {
-      font-family: "Prompt", Georgia, serif;
-      background-color: #e8d1a7;
-      color: #84592;
+      margin: 0;
+      font-family:'special elite', cursive;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    
+     header, main, footer {
+      max-width: 960px;
       margin: 0 auto;
-      max-width: 720px;
-      padding: 24px
-      }
-    header {
-      text-align: center;
+      padding: 16px;
     }
-    header img {
-      border-radius: 50%;
-    }
-    section  {
-      background-color: #f9eed9;
-      padding: 16px 24px;
-      margin-bottom: 16px;
+    h1, h2 { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      padding: 16px;
+      border: 2px solid #420813;
       border-radius: 12px;
-      box-shadow; 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+     nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .card {
+      background-color: var(--surface);
+      border: 3px outset #070707;
+      border-radius: 0;
+      padding: 16px;
+      color: #969193;
+      background-image: linear-gradient(#000000aa, #000000aa),var(--img, none);
+      background-size: cover;
+      background-position: center;
+    }
+    .card h3 { 
+      color: #c1914f; 
+      margin-top: 0; 
     }
     
-    h1 { color: #743014}
-    h2 { color: #9E2A2B}
-    
-    .btn {
-      display: inline-block;
-      background-color: #743014;
-      color: #e8d1a7;
-      padding: 10px 20px;
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+    }
+     .btn {
+      background: var(--accent);
+      color: var(--surface);
+      border: 0;
+      padding: 8px 16px;
       border-radius: 8px;
-      text-decoration: none;
+      font: inherit;
       cursor: pointer;
     }
-    .btn:hover {
-      background-color: #7a5d1b;
-    }
+    .hidden { display: none; }
      body.dark {
-      background-color: #1e1e2e;
-      color: #f0f0f0;
+      --bg: #1a2945;
+      --surface: #32162c;
+      --ink: #d6471d;
+      --accent: #529733;
     }
-    body.dark h1 {
-      color: #a79eff;
+    .win {
+      border: 3px outset #ffffff;
+      background: var(--surface);
+      margin-bottom: 16px;
     }
-     body.dark h2 {
-      color: #f4d58d;
+    .win img { 
+      display: block; 
+      width: 100%; 
+      border-radius: 0;
     }
-    body.dark section {
-      background-color: #2b2b3d;
+    .win p { 
+      margin: 0; 
+      padding: 4px 8px; 
+      background: #000000; 
+      color: #00ff00; }
+    
+    #rec img {
+      border: 6px solid #ffffff;
+      border-radius: 0;
+      box-shadow: 4px 6px 12px #000000aa;
+      transition: .3s;
+      margin: 8px;
     }
+    #rec img:nth-of-type(odd)  { transform: rotate(-3deg); }
+    #rec img:nth-of-type(even) { transform: rotate(3deg); }
+    #rec img:hover { transform: rotate(0) scale(1.1); }
+    
+    h2 {
+      background: var(--accent);
+      color: var(--surface);
+      padding: 6px 12px;
+      border: 3px outset #ffffff;
+      display: inline-block;
+    }
+    
+    h1 {
+      font-family: 'Creepster', 'Special Elite', cursive;
+      font-size: 3.0rem;
+      text-shadow: 3px 3px 0 #000000;
+    }
+    
+    h1 { animation: flicker 3s infinite; }
+    @keyframes flicker {0%,19%,22%,62%,64%,100% { opacity: 1; } 20%,21%,63%
+      { opacity: .2; }
+     
+      
+    
+
   
   </style>
+ 
 </head>
 <body>
- 
   <header>
-    <img src="https://homemadehome.com/wp-content/uploads/2025/06/No-Fail-Cherry-Pie-7-700x1050.jpg" alt="yummy cherry pie" width="120">
-    <h1>july cherry</h1>
-    <p>cherry pie for life</p>
-    <button class="btn" onclick="toggleDark()">
+    
+    <h1>Let's watch Horror movies!</h1>
+    <marquee style="color:#8c0902">from films lover to films lover</marquee>
+    <button id="themeBtn" class="btn">Change Theme</button>
+    <nav>
+      <a href="#about">Prologue</a>
+      <a href="#genre">Genre</a>
+      <a href="#gallery">Cinematrography</a>
+      <a href="#rec">Essential</a>
+      <a href="#faq">Q & A</a>
+    </nav>
   </header>
   
-  <section>
-    <h2>how to make cherry pie</h2>
-    <ul>
-      <li>find ingredients</li>
-      <li>mix ingredients</li>
-      <li>eat</li>
-    </ul>
-  </section>
-  
-  <section>
-    <h2>why cherry pie is yummy</h2>
-    <ul>
-      <li>it look very yummy</li>
-      <li>cool peaple love cherry pie</li>
-      <li>it sweet not bitter</li>
-    </ul>
-  </section>
-
-  <footer>
-    <p>come look at my pie at <a href="https://github.com/yuzuuuyuyu">GitHub</a>
-    </p>
-    <a class="btn" href="mailto:yuzuuuyuyu@gmail.com">contact me</a>
-  </footer>
+  <main>
+    <section id="about">
+      <h2>Why we should try horror movie ?</h2>
+      <p>     Horror is one of the most famous genre in films. eventhough someone like it or not, most of them are just like scary stuff and jumpscare. But the excitement and rush feeling through the creative idea of the film to bring your curious out in the creepy way is funnier than you think and I very like it, I love the cinematography and cool story! And that make people fascinating about this genre!</p>
+    </section>
     
-    <script>
-  function toggleDark() {
-    document.body.classList.toggle("dark");
-  }
-    </script>
+     <section id="tips">
+      <h2>Horror subgenre</h2>
+      <div class="cards">
+        <article class="card" style="--img: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYoNBpY9w33o6Fv3IpxQE2ewLUHB0l6GORBmGk_3V74A&s=10')">
+          <h3>Psychological Horror</h3>
+          <p>play with your mind and emotion </p>
+        </article>
+        <article class="card" style="--img: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC1aPOf9K529WDZPaY2JafDHwK7xWYkAHdiYMCTKT0gw&s=10')">
+          <h3>Paranormal Horror</h3>
+          <p>thing like supernatural, ghost, posession</p>
+        </article>
+       
+        <article class="card" style="--img: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbC3ewPtcWXmoeLEKljvM_rSdlLWr0T69BTQnDFVffVw&s=10')">
+          <h3>Sci-Fi Horror</h3>
+          <p>have scientific setting </p>
+        </article>
+        <article class="card" style="--img: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqVN3PEVyFIunYZ4r2aU8Pag0iRDeKgz06b3vskjU_275_ll9JEI5ySzko&s=10')">
+          <h3>Horror Comedy</h3>
+          <p>make you laugh with friend or family</p>
+        </article>
+        <article class="card" style="--img: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT2JBNXwylHqjw7c0w4YC0Wn6DWd7BJ4OkwR1JRWSKXw&s=10')">
+          <h3>found footage</h3>
+          <p>story told through old tapes or retro broadcasts</p>
+        </article>
+      </div>
+    </section>
+    
+   
+    
+    <section id="gallery">
+      <h2>Cinematography of Horror</h2>
+      <p>it's pretty isn't! it the low light and camera angle make a perfect atmosphere to scare you but still beautiful. </p>
+      <div class="win">
+        <img src="https://i.pinimg.com/736x/55/3b/a9/553ba910f8b7bd1295ece171519c89f6.jpg" alt="Suspiria (1977)">
+        <p>&gt; Suspiria (1977)</p>
+     
+        <img src="https://i.pinimg.com/736x/ae/0f/1c/ae0f1cb22f77fca913ef1fa47fb2b1d7.jpg" alt="Midsommar (2019)">
+        <p>&gt; Midsommar (2019)</p>
+      
+      <img src="https://i.pinimg.com/736x/05/07/79/050779e6c9db13a45aaabc0659d12977.jpg" alt="Inferno (1980)" width="480">
+      <p>&gt;Inferno (1980)</p>
+        </div>
+    </section>
+    
+    <section id="rec">
+      <h2> Essential Horror films</h2>
+      <p>this is the classic you should watch! </p>
+       <img src="https://i.pinimg.com/1200x/cc/8d/d6/cc8dd6b7e53916b5d811eef1db3f8eac.jpg" alt="The thing (1982)" width="120" length="180">
+      <p>The Thing (1982)</p>
+      <img src="https://i.pinimg.com/736x/d2/53/ba/d253baac688fb4afa7fc8d06a348274e.jpg" alt="Scream (1996)" width="120" length="180">
+      <p>Scream (1996)</p>
+       <img src="https://i.pinimg.com/1200x/b1/b0/13/b1b013063a690dd25704a178a5ce5f51.jpg" alt="Jaws (1975)" width="120" length="180">
+      <p>Jaws (1975)</p>
+    </section>
+    
+    <section id="faq">
+      <h2>Q & A</h2>
+      <h3>can ghostphobia watch Horror?</h3>
+      <button id="faqBtn" class="btn" aria-expanded="false">Check Answer</button>
+      <p id="faqAnswer"> of course!Horror did not have only ghost. You can enjoy it (except you have heart problem, go talk to your doctor before watch it )</p>
+    </section>
+ 
+  
+  </main>
+ 
+  <footer>
+    <p>By Sarinpat Wutthisas 4/10 No.6</p>
+  </footer>
+  <script>
+    const faqBtn = document.querySelector("#faqBtn");
+    const faqAnswer = document.querySelector("#faqAnswer");
+    faqBtn.addEventListener("click", function () {
+      faqAnswer.classList.toggle("hidden");
+    });
+     const themeBtn = document.querySelector("#themeBtn");
+    themeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+  </script>
 
 </body>
 </html>
